@@ -1,0 +1,369 @@
+[NSA] Numba threads set to: 4
+Initial dataset info:
+Train shape: (125973, 41)
+Test  shape: (22544, 41)
+X_train columns: Index(['duration', 'protocol_type', 'service', 'flag', 'src_bytes',
+       'dst_bytes', 'land', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'logged_in', 'num_compromised', 'root_shell',
+       'su_attempted', 'num_root', 'num_file_creations', 'num_shells',
+       'num_access_files', 'num_outbound_cmds', 'is_host_login',
+       'is_guest_login', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate'],
+      dtype='object')
+
+After reducing 'service' categories:
+Train shape: (125973, 41)
+Test  shape: (22544, 41)
+X_train columns: Index(['duration', 'protocol_type', 'service', 'flag', 'src_bytes',
+       'dst_bytes', 'land', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'logged_in', 'num_compromised', 'root_shell',
+       'su_attempted', 'num_root', 'num_file_creations', 'num_shells',
+       'num_access_files', 'num_outbound_cmds', 'is_host_login',
+       'is_guest_login', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate'],
+      dtype='object')
+
+Embedding column: protocol_type
+Embedding column: service
+Embedding column: flag
+After embedding categorical columns:
+Train shape: (125973, 35)
+Test  shape: (22544, 35)
+X_train columns: Index(['duration', 'src_bytes', 'dst_bytes', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'num_compromised', 'num_root',
+       'num_file_creations', 'num_shells', 'num_access_files',
+       'num_outbound_cmds', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate', 'protocol_type_emb', 'service_emb',
+       'flag_emb'],
+      dtype='object')
+
+After normalizing numerical columns:
+Train shape: (125973, 32)
+Test  shape: (22544, 32)
+X_train columns: Index(['duration', 'src_bytes', 'dst_bytes', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'num_compromised', 'num_root',
+       'num_file_creations', 'num_shells', 'num_access_files',
+       'num_outbound_cmds', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate'],
+      dtype='object')
+
+Final dataset info:
+Train shape: (125973, 35)
+Test  shape: (22544, 35)
+X_train columns: Index(['duration', 'src_bytes', 'dst_bytes', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'num_compromised', 'num_root',
+       'num_file_creations', 'num_shells', 'num_access_files',
+       'num_outbound_cmds', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate', 'protocol_type_emb', 'service_emb',
+       'flag_emb'],
+      dtype='object')
+
+[NSA] Self samples (normal): 67343 samples, 35 dimensions.
+[NSA] min_vals (first 10): [0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+[NSA] max_vals (first 10): [1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+[NSA] mean_vals (first 10): [6.69210054e-03 3.30202431e-05 1.50992822e-05 7.56246709e-03
+ 3.70449752e-05 2.65466080e-03 2.44496837e-04 3.73379216e-05
+ 4.04648821e-05 2.94636780e-04]
+[NSA] median_vals (first 10): [0.00000000e+00 3.18848923e-08 0.00000000e+00 0.00000000e+00
+ 0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+ 0.00000000e+00 0.00000000e+00]
+
+[NSA] Detectors generated: 8000 (tries: 10115)
+[NSA] Total detectors asked: 8000
+[NSA] Self Radius: 12.0
+[NSA] Total detectors generated: 8000
+[NSA] Radius stats -> mean: 13.5841, min: 12.0001, max: 18.4398
+
+[NSA] Classification time: 1.547 seconds
+
+[NSA] Confusion Matrix (y_test vs y_pred):
+[[8901  810]
+ [4345 8488]]
+
+[NSA] Classification Report:
+              precision    recall  f1-score   support
+
+           0     0.6720    0.9166    0.7754      9711
+           1     0.9129    0.6614    0.7671     12833
+
+    accuracy                         0.7713     22544
+   macro avg     0.7924    0.7890    0.7713     22544
+weighted avg     0.8091    0.7713    0.7707     22544
+
+[NSA] Total time taken: 54.681 seconds
+[NSA] Numba threads set to: 4
+Initial dataset info:
+Train shape: (125973, 41)
+Test  shape: (22544, 41)
+X_train columns: Index(['duration', 'protocol_type', 'service', 'flag', 'src_bytes',
+       'dst_bytes', 'land', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'logged_in', 'num_compromised', 'root_shell',
+       'su_attempted', 'num_root', 'num_file_creations', 'num_shells',
+       'num_access_files', 'num_outbound_cmds', 'is_host_login',
+       'is_guest_login', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate'],
+      dtype='object')
+
+After reducing 'service' categories:
+Train shape: (125973, 41)
+Test  shape: (22544, 41)
+X_train columns: Index(['duration', 'protocol_type', 'service', 'flag', 'src_bytes',
+       'dst_bytes', 'land', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'logged_in', 'num_compromised', 'root_shell',
+       'su_attempted', 'num_root', 'num_file_creations', 'num_shells',
+       'num_access_files', 'num_outbound_cmds', 'is_host_login',
+       'is_guest_login', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate'],
+      dtype='object')
+
+Embedding column: protocol_type
+Embedding column: service
+Embedding column: flag
+After embedding categorical columns:
+Train shape: (125973, 35)
+Test  shape: (22544, 35)
+X_train columns: Index(['duration', 'src_bytes', 'dst_bytes', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'num_compromised', 'num_root',
+       'num_file_creations', 'num_shells', 'num_access_files',
+       'num_outbound_cmds', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate', 'protocol_type_emb', 'service_emb',
+       'flag_emb'],
+      dtype='object')
+
+After normalizing numerical columns:
+Train shape: (125973, 32)
+Test  shape: (22544, 32)
+X_train columns: Index(['duration', 'src_bytes', 'dst_bytes', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'num_compromised', 'num_root',
+       'num_file_creations', 'num_shells', 'num_access_files',
+       'num_outbound_cmds', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate'],
+      dtype='object')
+
+Final dataset info:
+Train shape: (125973, 35)
+Test  shape: (22544, 35)
+X_train columns: Index(['duration', 'src_bytes', 'dst_bytes', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'num_compromised', 'num_root',
+       'num_file_creations', 'num_shells', 'num_access_files',
+       'num_outbound_cmds', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate', 'protocol_type_emb', 'service_emb',
+       'flag_emb'],
+      dtype='object')
+
+[NSA] Self samples (normal): 67343 samples, 35 dimensions.
+[NSA] min_vals (first 10): [0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+[NSA] max_vals (first 10): [1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+[NSA] mean_vals (first 10): [6.69210054e-03 3.30202431e-05 1.50992822e-05 7.56246709e-03
+ 3.70449752e-05 2.65466080e-03 2.44496837e-04 3.73379216e-05
+ 4.04648821e-05 2.94636780e-04]
+[NSA] median_vals (first 10): [0.00000000e+00 3.18848923e-08 0.00000000e+00 0.00000000e+00
+ 0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+ 0.00000000e+00 0.00000000e+00]
+
+[NSA] Detectors generated: 8000 (tries: 10081)
+[NSA] Total detectors asked: 8000
+[NSA] Self Radius: 12.0
+[NSA] Total detectors generated: 8000
+[NSA] Radius stats -> mean: 13.6054, min: 12.0006, max: 19.1008
+
+[NSA] Classification time: 1.588 seconds
+
+[NSA] Confusion Matrix (y_test vs y_pred):
+[[8943  768]
+ [4360 8473]]
+
+[NSA] Classification Report:
+              precision    recall  f1-score   support
+
+           0     0.6723    0.9209    0.7772      9711
+           1     0.9169    0.6603    0.7677     12833
+
+    accuracy                         0.7725     22544
+   macro avg     0.7946    0.7906    0.7724     22544
+weighted avg     0.8115    0.7725    0.7718     22544
+
+[NSA] Total time taken: 54.632 seconds
+[NSA] Numba threads set to: 4
+Initial dataset info:
+Train shape: (125973, 41)
+Test  shape: (22544, 41)
+X_train columns: Index(['duration', 'protocol_type', 'service', 'flag', 'src_bytes',
+       'dst_bytes', 'land', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'logged_in', 'num_compromised', 'root_shell',
+       'su_attempted', 'num_root', 'num_file_creations', 'num_shells',
+       'num_access_files', 'num_outbound_cmds', 'is_host_login',
+       'is_guest_login', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate'],
+      dtype='object')
+
+After reducing 'service' categories:
+Train shape: (125973, 41)
+Test  shape: (22544, 41)
+X_train columns: Index(['duration', 'protocol_type', 'service', 'flag', 'src_bytes',
+       'dst_bytes', 'land', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'logged_in', 'num_compromised', 'root_shell',
+       'su_attempted', 'num_root', 'num_file_creations', 'num_shells',
+       'num_access_files', 'num_outbound_cmds', 'is_host_login',
+       'is_guest_login', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate'],
+      dtype='object')
+
+Embedding column: protocol_type
+Embedding column: service
+Embedding column: flag
+After embedding categorical columns:
+Train shape: (125973, 35)
+Test  shape: (22544, 35)
+X_train columns: Index(['duration', 'src_bytes', 'dst_bytes', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'num_compromised', 'num_root',
+       'num_file_creations', 'num_shells', 'num_access_files',
+       'num_outbound_cmds', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate', 'protocol_type_emb', 'service_emb',
+       'flag_emb'],
+      dtype='object')
+
+After normalizing numerical columns:
+Train shape: (125973, 32)
+Test  shape: (22544, 32)
+X_train columns: Index(['duration', 'src_bytes', 'dst_bytes', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'num_compromised', 'num_root',
+       'num_file_creations', 'num_shells', 'num_access_files',
+       'num_outbound_cmds', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate'],
+      dtype='object')
+
+Final dataset info:
+Train shape: (125973, 35)
+Test  shape: (22544, 35)
+X_train columns: Index(['duration', 'src_bytes', 'dst_bytes', 'wrong_fragment', 'urgent', 'hot',
+       'num_failed_logins', 'num_compromised', 'num_root',
+       'num_file_creations', 'num_shells', 'num_access_files',
+       'num_outbound_cmds', 'count', 'srv_count', 'serror_rate',
+       'srv_serror_rate', 'rerror_rate', 'srv_rerror_rate', 'same_srv_rate',
+       'diff_srv_rate', 'srv_diff_host_rate', 'dst_host_count',
+       'dst_host_srv_count', 'dst_host_same_srv_rate',
+       'dst_host_diff_srv_rate', 'dst_host_same_src_port_rate',
+       'dst_host_srv_diff_host_rate', 'dst_host_serror_rate',
+       'dst_host_srv_serror_rate', 'dst_host_rerror_rate',
+       'dst_host_srv_rerror_rate', 'protocol_type_emb', 'service_emb',
+       'flag_emb'],
+      dtype='object')
+
+[NSA] Self samples (normal): 67343 samples, 35 dimensions.
+[NSA] min_vals (first 10): [0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+[NSA] max_vals (first 10): [1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+[NSA] mean_vals (first 10): [6.69210054e-03 3.30202431e-05 1.50992822e-05 7.56246709e-03
+ 3.70449752e-05 2.65466080e-03 2.44496837e-04 3.73379216e-05
+ 4.04648821e-05 2.94636780e-04]
+[NSA] median_vals (first 10): [0.00000000e+00 3.18848923e-08 0.00000000e+00 0.00000000e+00
+ 0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+ 0.00000000e+00 0.00000000e+00]
+
+[NSA] Detectors generated: 8000 (tries: 10234)
+[NSA] Total detectors asked: 8000
+[NSA] Self Radius: 12.0
+[NSA] Total detectors generated: 8000
+[NSA] Radius stats -> mean: 13.6212, min: 12.0003, max: 18.3365
+
+[NSA] Classification time: 1.530 seconds
+
+[NSA] Confusion Matrix (y_test vs y_pred):
+[[8910  801]
+ [4169 8664]]
+
+[NSA] Classification Report:
+              precision    recall  f1-score   support
+
+           0     0.6812    0.9175    0.7819      9711
+           1     0.9154    0.6751    0.7771     12833
+
+    accuracy                         0.7795     22544
+   macro avg     0.7983    0.7963    0.7795     22544
+weighted avg     0.8145    0.7795    0.7792     22544
+
+[NSA] Total time taken: 55.317 seconds
