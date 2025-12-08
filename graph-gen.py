@@ -116,7 +116,7 @@ def main():
     # Gráficos
     plot_per_detector(df, out_dir)
     plot_combined(df, out_dir, detectors)
-    plot_fixed_radius(df, out_dir, radius=0.1)
+    plot_fixed_radius(df, out_dir, radius=1.0)
 
     if args.radius is not None:
         plot_fixed_radius(df, out_dir, args.radius)
