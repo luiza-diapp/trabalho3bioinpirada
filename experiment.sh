@@ -13,7 +13,7 @@ for n in $NUM_DETECTORS; do
         echo "Executando NSA com $n detectores e raio $r"
         for i in $(seq 1 $NUM_RUNS); do
             echo "Iteração $i"
-            python3 nsa-parallel.py --num_detectors $n --self-radius $r --nthreads 16 >> results/nsa-det${n}-radius${r}.txt
+            python3 nsa-parallel.py --num-detectors $n --self-radius $r --nthreads 16 >> results/nsa-det${n}-radius${r}.txt
         done
     done
 done
